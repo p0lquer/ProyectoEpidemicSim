@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EpidemicSim - Side by Side</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>EpidemicSim - Secuencial vs Paralelo</h1>
+    <p>Animación side-by-side del modelo SIR</p>
+  </header>
+
+  <section class="controls">
+    <button id="btnPlay">Play</button>
+    <button id="btnPause">Pausa</button>
+    <button id="btnReset">Reset</button>
+
+    <label for="speedSelect">Velocidad</label>
+    <select id="speedSelect">
+      <option value="800">Lento</option>
+      <option value="300" selected>Normal</option>
+      <option value="120">Rápido</option>
+      <option value="40">Máximo</option>
+    </select>
+
+    <label for="daySlider">Día: <strong id="dayLabel">0</strong></label>
+    <input id="daySlider" type="range" min="0" max="364" value="0" />
+  </section>
+
+  <main class="grid2">
+    <article class="panel">
+      <h2>Secuencial</h2>
+      <canvas id="canvasSeq" width="1000" height="1000"></canvas>
+      <div id="statsSeq" class="stats">S: - I: - R: -</div>
+    </article>
+
+    <article class="panel">
+      <h2>Paralelo</h2>
+      <canvas id="canvasPar" width="1000" height="1000"></canvas>
+      <div id="statsPar" class="stats">S: - I: - R: -</div>
+    </article>
+  </main>
+
+  <section class="panel chart-panel">
+    <h2>Curvas SIR</h2>
+    <canvas id="canvasChart" width="1200" height="360"></canvas>
+  </section>
+
+  <section class="panel">
+    <h2>Strong Scaling</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Cores</th>
+          <th>Total ms</th>
+          <th>Speedup</th>
+          <th>Efficiency</th>
+        </tr>
+      </thead>
+      <tbody id="timingsBody"></tbody>
+    </table>
+  </section>
+
+  <footer class="footnote">
+    Si no carga datos, levanta servidor local: <code>python -m http.server 8080</code>
+  </footer>
+
+  <script src="api.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
